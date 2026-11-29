@@ -1,12 +1,12 @@
 {
   "name": "little-gift-template",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A mobile-first, configurable, static digital gift for someone special.",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "check": "node --check app.js && node --check config.js && node scripts/check.mjs"
+    "check": "node --check app.js && node --check config.js && node --check creator.js && node --check zip.js && node --check scripts/serve.mjs && node --check scripts/image-providers.mjs && node scripts/check.mjs && node scripts/check-providers.mjs"
   }
 }

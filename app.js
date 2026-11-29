@@ -32,6 +32,7 @@ function setTheme(theme = {}) {
   if (typeof theme.paper === "string" && CSS.supports("color", theme.paper)) {
     $('meta[name="theme-color"]').content = theme.paper;
   }
+  document.body.toggleAttribute("data-custom-theme", typeof theme.accent === "string" && theme.accent !== "#d82a66");
 }
 
 // Only media under this site's assets folder is rendered. The demo has no external requests.
@@ -40,7 +41,7 @@ function mediaUrl(value) {
   try {
     const root = new URL("./assets/", document.baseURI);
     const url = new URL(value, document.baseURI);
-    if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return "";
+    if (url.protocol !== root.protocol || url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return "";
     return url.href;
   } catch {
     return "";
@@ -75,6 +76,7 @@ function renderCopy() {
   if (!config.demo) {
     for (const element of $$('[data-demo-label], [data-demo-footer], .aside-note')) element.hidden = true;
   }
+  $('[data-creator-link]')?.toggleAttribute('hidden', !config.demo);
 }
 
 function renderMoments() {
@@ -87,7 +89,7 @@ function renderMoments() {
     card.append(icon, createElement("span", "moment-label", item.label), createElement("h3", "", item.title), createElement("p", "", item.text));
     return card;
   }));
-  if (!moments.length) $("#moments").hidden = true;
+  if (!moments.length) { $("#moments").hidden = true; $('nav a[href="#moments"]').hidden = true; }
 }
 
 const dialog = $("[data-modal]");
@@ -133,7 +135,7 @@ function renderStickers() {
     card.addEventListener("click", () => openSticker(index));
     return card;
   }));
-  if (!stickers.length) $("#stickers").hidden = true;
+  if (!stickers.length) { $("#stickers").hidden = true; $('nav a[href="#stickers"]').hidden = true; }
   $("[data-shuffle]").addEventListener("click", () => {
     if (stickers.length) openSticker(Math.floor(Math.random() * stickers.length));
   });
@@ -261,6 +263,10 @@ function getShareUrl() {
 }
 
 async function copyShareLink() {
+  if (location.protocol === "file:" && !asText(config.shareUrl)) {
+    setText("[data-copy-feedback]", "这是本地礼物文件。部署后即可复制公开链接；或者直接分享整个礼物文件夹。");
+    return;
+  }
   const url = getShareUrl();
   const feedback = $("[data-copy-feedback]");
   try {

@@ -35,6 +35,8 @@ a { color: inherit; text-decoration: none; }
 .topbar nav a::after { content: ""; position: absolute; height: 2px; background: var(--accent); bottom: 5px; left: 0; right: 100%; transition: right .2s ease; }
 .topbar nav a:hover::after { right: 0; }
 .demo-badge { justify-self: end; padding: 5px 12px; font-size: 13px; color: var(--accent-dark); background: #ffe5ec; border: 1px solid #efbdce; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.creator-entry { min-height: 40px; display: inline-flex; align-items: center; }
+.creator-entry:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: white; }
 
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px, 6vw, 76px); padding: 62px 0 57px; align-items: center; }
 .hero-copy { position: relative; }
@@ -76,6 +78,8 @@ h2 { font-size: clamp(31px, 4vw, 47px); letter-spacing: -.045em; line-height: 1.
 .aside-note { color: var(--muted); max-width: 270px; margin: 0 0 2px; font-size: 15px; }
 .section-intro { font-size: 17px; color: var(--muted); margin: -9px 0 25px; }
 .moment-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.moment-grid:has(> :only-child) { grid-template-columns: 1fr; }
+.moment-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .moment { display: grid; align-content: start; background: var(--white); border: 1px solid var(--line); border-radius: 20px; min-height: 203px; padding: 23px 24px 24px; }
 .moment-icon { width: 45px; height: 45px; border-radius: 14px; color: var(--accent); background: #ffdce9; display: grid; place-items: center; font-size: 27px; margin-bottom: 15px; }
 .moment:nth-child(2n) .moment-icon { background: #fff0bc; color: #a46c17; }
@@ -135,6 +139,20 @@ h2 { font-size: clamp(31px, 4vw, 47px); letter-spacing: -.045em; line-height: 1.
 .confetti-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 20; }
 .confetti-piece { position: absolute; width: 8px; height: 13px; border-radius: 3px; will-change: transform, opacity; pointer-events: none; }
 
+/* Preserve the original rose demo; optional palettes recolor the decorative accents too. */
+body[data-custom-theme] { --line: color-mix(in srgb, var(--accent) 20%, var(--paper)); --muted: color-mix(in srgb, var(--ink) 68%, var(--paper)); --white: color-mix(in srgb, var(--paper) 16%, white); }
+body[data-custom-theme] .hero-art { border-color: var(--line); box-shadow: 7px 9px 0 color-mix(in srgb, var(--accent) 24%, var(--paper)); }
+body[data-custom-theme] .secondary:hover, body[data-custom-theme] .text-button:hover { background: color-mix(in srgb, var(--pink) 45%, white); border-color: var(--line); }
+body[data-custom-theme] .moment-icon { background: color-mix(in srgb, var(--pink) 60%, white); }
+body[data-custom-theme] .letter-frame { border-color: var(--line); background: color-mix(in srgb, var(--pink) 74%, white); }
+body[data-custom-theme] .letter-left p:not(.eyebrow) { color: var(--muted); }
+body[data-custom-theme] .envelope { background: var(--paper); }
+body[data-custom-theme] .envelope::before, body[data-custom-theme] .envelope::after { border-color: var(--accent); background: color-mix(in srgb, var(--pink) 85%, white); }
+body[data-custom-theme] .envelope-flap { background: color-mix(in srgb, var(--pink) 65%, var(--accent)); }
+body[data-custom-theme] .letter-paper { border-color: var(--line); box-shadow: 4px 6px 0 color-mix(in srgb, var(--accent) 25%, var(--paper)); }
+body[data-custom-theme] .finale-graphic { color: var(--pink); }
+body[data-custom-theme] .easter-egg { background: color-mix(in srgb, var(--pink) 34%, white); border-color: var(--accent); }
+
 @media (max-width: 760px) {
   .shell { width: min(600px, calc(100% - 32px)); }
   .topbar { grid-template-columns: 1fr auto; min-height: unset; padding: 13px 0 8px; gap: 4px 10px; }
@@ -152,7 +170,7 @@ h2 { font-size: clamp(31px, 4vw, 47px); letter-spacing: -.045em; line-height: 1.
   .section { padding: 34px 0; }
   .section-heading { margin-bottom: 19px; align-items: flex-start; flex-direction: column; gap: 11px; }
   .section-heading .aside-note { max-width: unset; }
-  .moment-grid { grid-template-columns: 1fr; gap: 11px; }
+  .moment-grid, .moment-grid:has(> :only-child), .moment-grid:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; gap: 11px; }
   .moment { grid-template-columns: 45px 1fr; align-content: center; column-gap: 14px; min-height: 0; padding: 17px; }
   .moment-icon { grid-row: 1 / span 3; margin: 0; }
   .moment-label, .moment h3, .moment p { grid-column: 2; }

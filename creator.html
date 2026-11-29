@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#fff5ed" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Little Gift · 礼物制作工作台</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./creator.css" />
+</head>
+<body class="creator-body">
+  <a class="skip-link" href="#details">跳到礼物编辑</a>
+  <header class="studio-header studio-shell">
+    <a class="brand" href="./index.html" aria-label="Little Gift 示例首页"><img src="./assets/mark.svg" alt="" width="36" height="36" /><span>little gift<span class="brand-dot">.</span></span></a>
+    <div class="studio-header-actions"><span class="local-indicator" id="connection-state">浏览器制作 · 无需登录</span><a href="./index.html" class="button secondary small">查看示例</a></div>
+  </header>
+  <main class="studio-shell">
+    <section class="studio-intro">
+      <div><p class="eyebrow">THE GIFT STUDIO / 01</p><h1>给喜欢的人，<br><span>做一份独一无二的礼物。</span></h1><p>写下你们的故事，把喜欢的样子变成贴纸。最后下载一份属于你们自己的网页。</p></div>
+      <div class="studio-note"><span aria-hidden="true">♡</span><div><b>Made by you.</b><br>由你决定放入什么，不必改代码。</div></div>
+    </section>
+
+    <div class="studio-grid">
+      <div class="editor" id="editor">
+        <nav class="step-nav" aria-label="制作步骤"><a href="#details"><b>01</b> 写给谁</a><a href="#portraits"><b>02</b> 动漫贴纸</a><a href="#letter-edit"><b>03</b> 一封信</a><a href="#preview" class="mobile-preview-link"><b>04</b> 预览与导出</a></nav>
+
+        <section class="edit-card" id="details" aria-labelledby="details-heading">
+          <div class="card-heading"><span class="stage-number">01</span><div><p class="micro-label">THE LITTLE DETAILS</p><h2 id="details-heading">先写下这份心意</h2></div></div>
+          <div class="field-grid">
+            <label>收礼人的昵称<input id="recipient" maxlength="28" placeholder="她的小昵称" /></label>
+            <label>你的署名<input id="sender" maxlength="28" placeholder="署名" /></label>
+            <label>庆祝场合<input id="occasion" maxlength="42" placeholder="HAPPY BIRTHDAY" /></label>
+            <label>特别日期<input id="gift-date" maxlength="42" placeholder="2026.12.20 / 纪念日" /></label>
+            <label class="span-all">首页标题 <span class="label-hint">建议 1–2 行</span><textarea id="headline" rows="2" maxlength="48"></textarea></label>
+            <label class="span-all">开场白<textarea id="intro" rows="3" maxlength="180"></textarea></label>
+            <fieldset class="span-all palette-field"><legend>挑选一套礼物配色</legend><div class="palette-list" aria-label="配色">
+              <label class="palette-option"><input type="radio" name="theme" value="rose" checked /><span class="swatches swatches-rose"><i></i><i></i><i></i></span><span>奶油莓果</span></label>
+              <label class="palette-option"><input type="radio" name="theme" value="orange" /><span class="swatches swatches-orange"><i></i><i></i><i></i></span><span>蜜桃橙光</span></label>
+              <label class="palette-option"><input type="radio" name="theme" value="blue" /><span class="swatches swatches-blue"><i></i><i></i><i></i></span><span>蓝色来信</span></label>
+              <label class="palette-option"><input type="radio" name="theme" value="green" /><span class="swatches swatches-green"><i></i><i></i><i></i></span><span>薄荷日记</span></label>
+            </div></fieldset>
+          </div>
+          <details class="more-details"><summary>添加你们的小故事（可选）</summary><p class="field-note">留空的故事会自动省略，不会强制保留示例。</p><div class="moment-fields" id="moment-fields"></div></details>
+        </section>
+
+        <section class="edit-card" id="portraits" aria-labelledby="portraits-heading">
+          <div class="card-heading"><span class="stage-number">02</span><div><p class="micro-label">THE STICKER STUDIO</p><h2 id="portraits-heading">把喜欢的样子变成表情包</h2></div></div>
+          <p class="card-description">上传一张清楚的照片，选择画风和表情，使用自己的生图接口生成贴纸。也可以直接上传已经做好的图片。</p>
+          <div class="photo-zone">
+            <div class="photo-preview" id="reference-preview"><span id="reference-placeholder" aria-hidden="true">♡<small>照片在此预览</small></span><img id="reference-image" hidden alt="本地参考照片预览" /></div>
+            <div class="photo-actions"><b>参考照片</b><p class="field-note">JPG / PNG / WebP，最大 15 MB。本地缩放并移除原始图片元数据。</p><label class="file-button button secondary small">上传照片<input class="sr-only" id="reference-file" type="file" accept="image/jpeg,image/png,image/webp" /></label><button class="link-button" id="remove-reference" type="button" hidden>移除照片</button><label class="check-label" id="photo-cover-row" hidden><input id="photo-as-cover" type="checkbox" /> 同时将照片作为礼物封面（会打包入礼物）</label><p class="field-note" id="photo-status" role="status"></p></div>
+          </div>
+
+          <div class="provider-box">
+            <div class="provider-title"><div><p class="micro-label">BRING YOUR OWN KEY</p><h3>选择 AI 生图服务</h3></div><span class="pill" id="api-pill">检测本地服务中</span></div>
+            <p class="field-note" id="api-note">正在检查是否连接本地服务…</p>
+            <fieldset class="provider-fields field-grid" id="provider-fields" disabled>
+              <legend class="sr-only">生图服务配置</legend>
+              <label>服务商<select id="provider"><option value="openai">OpenAI</option><option value="qwen">通义千问 · 阿里云百炼</option></select></label>
+              <label>模型<select id="model"></select></label>
+              <label id="workspace-row" hidden>业务空间 ID<input id="workspace" type="text" maxlength="63" placeholder="百炼控制台的 Workspace ID" autocomplete="off" /></label>
+              <label id="region-row" hidden>百炼地域<select id="region"><option value="cn-beijing">中国 · 北京</option><option value="ap-southeast-1">新加坡</option><option value="us-east-1">美国 · 弗吉尼亚</option><option value="eu-central-1">德国 · 法兰克福</option><option value="ap-northeast-1">日本 · 东京</option><option value="cn-hongkong">中国 · 香港</option></select></label>
+              <div class="span-all endpoint-line"><span>请求地址</span><output id="provider-endpoint"></output></div>
+              <div class="span-all key-field"><label for="api-key">API Key</label><span class="label-hint">只在当前工作台使用</span><div class="key-row"><input id="api-key" type="password" placeholder="填写自己的 Key" maxlength="512" autocomplete="off" spellcheck="false" /><button class="link-button" id="clear-key" type="button">清空</button></div></div>
+              <label>贴纸画风<select id="style"><option value="chibi">Q 版动漫 · 大头可爱</option><option value="anime">手绘动漫 · 温柔线条</option><option value="flat">扁平插画 · 清爽色块</option></select></label>
+              <label>选择表情<select id="mood"><option value="love">♡ 爱心 · 喜欢你</option><option value="happy">☀ 开心 · 笑起来</option><option value="cheer">✦ 加油 · 为你打气</option><option value="shy">✿ 害羞 · 脸红红</option><option value="sleepy">☾ 晚安 · 睡个好觉</option><option value="surprised">✧ 惊喜 · 哇哦</option></select></label>
+              <label class="span-all check-label consent-label"><input id="image-consent" type="checkbox" /> <span>我已获得照片中人物的使用许可，了解点击生成会向所选服务商发送照片及提示词，可能产生费用。</span></label>
+            </fieldset>
+            <div class="generate-actions"><button id="generate" class="button primary" type="button" disabled>✦ 生成一张动漫贴纸</button><span class="field-note">每次 1 张 · 不自动重试</span></div>
+            <p class="action-status" id="generate-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="gallery-heading"><div><h3>你的专属贴纸 <span id="sticker-count" class="mini-count">0</span></h3><p class="field-note">生成或上传后，可设为封面、删除并随礼物导出。</p></div><label class="file-button button secondary small">＋ 上传贴纸<input class="sr-only" id="sticker-file" type="file" accept="image/jpeg,image/png,image/webp" multiple /></label></div>
+          <div class="custom-stickers" id="custom-stickers" aria-label="已添加的贴纸"></div>
+          <label class="check-label"><input type="checkbox" id="include-default-stickers" checked /> 保留模板自带的 6 张通用贴纸</label>
+          <p class="field-note" id="sticker-status" role="status"></p>
+          <details class="more-details"><summary>添加专属祝福视频（可选）</summary><p class="field-note">选择 MP4 或 WebM，最大 35 MB。导出时会一并打包。</p><div class="upload-video-row"><label class="file-button button secondary small">选择视频<input class="sr-only" id="video-file" type="file" accept="video/mp4,video/webm" /></label><button class="link-button" type="button" id="remove-video" hidden>移除视频</button><span id="video-status" class="field-note" role="status"></span></div></details>
+        </section>
+
+        <section class="edit-card" id="letter-edit" aria-labelledby="letter-heading">
+          <div class="card-heading"><span class="stage-number">03</span><div><p class="micro-label">A LETTER FROM YOU</p><h2 id="letter-heading">再留一封只有你们懂的信</h2></div></div>
+          <div class="field-grid"><label class="span-all">想说的话 <span class="label-hint">空一行分隔段落</span><textarea id="letter" rows="7" maxlength="1800"></textarea></label><label class="span-all">最后的祝福<textarea id="finale" rows="2" maxlength="100"></textarea></label><label class="span-all">隐藏彩蛋<textarea id="secret" rows="2" maxlength="180"></textarea></label></div>
+        </section>
+
+        <p class="privacy-note"><span aria-hidden="true">♡</span><span>制作信息与 Key 不会由本项目存储。在下载前检查你愿意让收礼人看到的内容；上传至公开托管后，知道网址的人也可能访问这些图片和文字。关闭页面会清空本次编辑，请先导出。</span></p>
+      </div>
+
+      <aside class="preview-pane" id="preview" aria-labelledby="preview-heading">
+        <div class="preview-top"><div><p class="micro-label">LIVE PREVIEW</p><h2 id="preview-heading">你的礼物</h2></div><button class="button primary small preview-export" id="export" type="button">↓ 下载礼物 ZIP</button></div>
+        <p id="export-status" class="action-status" role="status" aria-live="polite"></p>
+        <div class="phone-preview" id="phone-preview">
+          <div class="phone-inner">
+            <div class="phone-bar"><span>little gift<span class="brand-dot">.</span></span><span aria-hidden="true">♥</span></div>
+            <div class="mini-hero"><p class="mini-occasion" id="preview-occasion"></p><p class="mini-recipient" id="preview-recipient"></p><p class="mini-headline" id="preview-headline"></p><p class="mini-intro" id="preview-intro"></p><div class="mini-cta" aria-hidden="true">✦ 点亮今天</div><p class="mini-date" id="preview-date"></p></div>
+            <div class="mini-poster"><img id="preview-cover" src="./assets/poster.svg" alt="礼物封面预览" /><div>SEALED WITH LOVE <span id="preview-video-label">♡</span></div></div>
+            <div id="preview-moments" class="mini-moments" hidden></div>
+            <div class="mini-divider"></div><p class="mini-section-label">02 / STICKER SHOP</p><div class="mini-gallery" id="preview-stickers"></div><p class="mini-empty" id="preview-sticker-empty" hidden>还没有个人贴纸</p>
+            <div class="mini-letter"><p class="mini-section-label">03 / A LETTER FOR YOU</p><b>想说的话，<br>都藏在这里</b><p id="preview-letter"></p><span id="preview-sender"></span></div>
+          </div>
+        </div>
+        <div class="export-card"><h3>自己的礼物，自己的故事。</h3><p class="field-note">上方手机预览可以滚动。下载完整网页 ZIP 后解压即可打开，也可部署为专属链接；收礼人不需要 API Key。</p></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="studio-shell studio-footer"><span>Little Gift · 将心意变成一份作品</span><a href="./index.html">返回通用示例 ↗</a></footer>
+  <script type="module" src="./creator.js"></script>
+</body>
+</html>

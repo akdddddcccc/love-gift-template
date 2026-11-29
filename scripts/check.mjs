@@ -6,6 +6,11 @@ import { giftConfig as config } from "../config.js";
 
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const html = await readFile(resolve(root, "index.html"), "utf-8");
+const studio = await readFile(resolve(root, "creator.html"), "utf-8");
+for (const id of ["recipient", "reference-file", "provider", "model", "api-key", "image-consent", "generate", "custom-stickers", "export"]) {
+  assert.ok(studio.includes(`id="${id}"`), `Missing creator field: ${id}`);
+}
+assert.ok(studio.includes('connect-src \'self\''), "The browser creator may only connect to its own origin");
 for (const hook of ["data-title", "data-recipient", "data-moments", "data-stickers", "data-open-letter", "data-hero-video", "data-confetti", "data-copy-share", "data-easter-toggle", "data-modal"]) {
   assert.ok(html.includes(hook), `Missing HTML hook: ${hook}`);
 }
