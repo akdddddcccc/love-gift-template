@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-label="生日蛋糕贴纸">
+  <path d="M38 123h180v92H38zM26 215h204M56 123V88h144v35M128 88V48" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="38" y="123" width="180" height="91" rx="18" fill="#ffcbda" stroke="#9d3654" stroke-width="5"/>
+  <path d="M38 141q22 24 45 0 22 24 45 0 22 24 45 0 22 24 45 0v-8q0-10-15-10H53q-15 0-15 10z" fill="#fff2d8" stroke="#9d3654" stroke-width="3"/>
+  <rect x="57" y="89" width="142" height="39" rx="12" fill="#f77eae" stroke="#9d3654" stroke-width="5"/>
+  <rect x="120" y="52" width="16" height="36" rx="4" fill="#a7d4bc" stroke="#366c56" stroke-width="4"/>
+  <path d="M128 45c-15-10-3-28 0-33 3 5 15 23 0 33Z" fill="#f6c65a" stroke="#b8782b" stroke-width="3"/>
+  <path d="M26 216h204" stroke="#9d3654" stroke-width="7" stroke-linecap="round"/>
+  <path d="m82 174 13 13 13-13m56 0 13 13 13-13" fill="none" stroke="#bb4d78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M119 177q9 11 18 0" fill="none" stroke="#9d3654" stroke-width="4" stroke-linecap="round"/>
+</svg>

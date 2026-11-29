@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-label="小花贴纸">
+  <g stroke="#fff" stroke-width="12" stroke-linejoin="round"><path d="M125 130v98M125 197c-42 4-66-23-67-49 33 0 61 13 67 49M125 207c46-9 62-29 61-56-31 3-57 21-61 56" fill="#87c69d"/><path d="M127 132C66 167 57 112 89 93 41 57 99 20 125 61 149 17 207 55 167 94 201 115 184 165 128 132Z" fill="#f47bb0"/></g>
+  <path d="M125 132v96M125 195c-42 4-66-23-67-49 33 0 61 13 67 49M125 207c46-9 62-29 61-56-31 3-57 21-61 56" fill="#86c69c" stroke="#367b59" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M127 132C66 167 57 112 89 93 41 57 99 20 125 61 149 17 207 55 167 94 201 115 184 165 128 132Z" fill="#f47bb0" stroke="#a92854" stroke-width="5"/>
+  <circle cx="127" cy="100" r="28" fill="#ffda73" stroke="#ad6e39" stroke-width="4"/><circle cx="118" cy="98" r="3.5" fill="#78402e"/><circle cx="136" cy="98" r="3.5" fill="#78402e"/><path d="M121 110q6 7 12 0" stroke="#78402e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M36 80v24m-12-12h24M216 39v22m-11-11h22" stroke="#e9ae4d" stroke-width="5" stroke-linecap="round"/>
+</svg>

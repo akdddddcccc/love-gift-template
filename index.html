@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff5ed" />
+  <meta name="description" content="一份可以为重要的人亲手定制的数字礼物。" />
+  <title>Little Gift · 给你的一点浪漫</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到礼物</a>
+  <header class="topbar shell">
+    <a class="brand" href="#main" aria-label="Little Gift 首页">
+      <img src="./assets/mark.svg" alt="" width="36" height="36" />
+      <span>little gift<span class="brand-dot">.</span></span>
+    </a>
+    <nav aria-label="礼物导航">
+      <a href="#moments">小心意</a><a href="#stickers">贴纸</a><a href="#letter">信件</a>
+    </nav>
+    <span class="demo-badge" data-demo-label>模板示例</span>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="spark">✦</span> <span data-occasion>HAPPY BIRTHDAY</span></p>
+        <p class="to-line" data-recipient>To: 亲爱的你</p>
+        <h1 id="hero-title" data-title>给你一份<br>小小的浪漫</h1>
+        <p class="hero-intro" data-intro>今天的快乐值得被好好收藏。这里有一封信、几张小贴纸，还有藏起来的一点惊喜。</p>
+        <div class="hero-actions">
+          <button type="button" class="button primary" data-confetti><span aria-hidden="true">✦</span> 点亮今天</button>
+          <a class="button secondary" href="#letter">拆开来信</a>
+        </div>
+        <p class="hero-date"><span class="tiny-heart" aria-hidden="true">♥</span> <span data-date>为每一个值得庆祝的今天</span></p>
+        <p class="sr-only" aria-live="polite" data-celebration-feedback></p>
+      </div>
+
+      <div class="hero-art" data-media-state="poster">
+        <div class="media-inner" data-hero-media>
+          <img class="poster" data-poster src="./assets/poster.svg" alt="原创示例插画：粉色爱心与礼物信封" />
+          <video class="video" data-hero-video muted autoplay playsinline preload="metadata" aria-label="专属祝福短片"></video>
+          <div class="media-controls" aria-label="视频播放控制">
+            <button class="icon-button" type="button" data-play-video aria-label="播放视频" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></svg></button>
+            <button class="icon-button" type="button" data-sound-toggle aria-label="打开视频声音" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 7 9H3v6h4l4 4z"/><path data-muted-icon d="m16 9 5 6m0-6-5 6"/><path data-sound-icon d="M15 9c2 2 2 4 0 6m3-9c4 4 4 8 0 12" hidden/></svg>
+            </button>
+            <button class="icon-button" type="button" data-replay-video aria-label="重新播放视频" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 5v6h-6"/></svg></button>
+          </div>
+        </div>
+        <div class="art-caption"><span>SEALED WITH LOVE</span><span>NO. 001 <span aria-hidden="true">♡</span></span></div>
+      </div>
+    </section>
+
+    <section class="moments section" id="moments" aria-labelledby="moments-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / LITTLE THINGS</p><h2 id="moments-title" data-moments-title>把喜欢留在日常里</h2></div>
+        <p class="aside-note">每一条都可以换成你们自己的小故事。</p>
+      </div>
+      <div class="moment-grid" data-moments></div>
+    </section>
+
+    <section class="stickers section" id="stickers" aria-labelledby="stickers-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / STICKER SHOP</p><h2 id="stickers-title">给聊天加一点甜</h2></div>
+        <button class="button secondary small" type="button" data-shuffle><span aria-hidden="true">✶</span> 随机抽一张</button>
+      </div>
+      <p class="section-intro">点开喜欢的贴纸，保存一份小小的快乐。</p>
+      <div class="sticker-grid" data-stickers aria-label="可下载贴纸"></div>
+    </section>
+
+    <section class="letter section" id="letter" aria-labelledby="letter-title">
+      <div class="letter-frame">
+        <div class="letter-left">
+          <p class="eyebrow">03 / A LETTER FOR YOU</p>
+          <h2 id="letter-title" data-letter-title>想说的话，<br>都藏在这里</h2>
+          <p>不用着急。慢慢打开，慢慢读。</p>
+          <button class="button letter-button" type="button" data-open-letter aria-expanded="false" aria-controls="letter-paper"><span aria-hidden="true">♡</span> 打开信封</button>
+        </div>
+        <div class="envelope" aria-hidden="true" data-envelope><div class="envelope-flap"></div><div class="seal">♥</div><span>FOR YOU</span></div>
+        <div class="letter-paper" id="letter-paper" data-letter-paper hidden>
+          <p class="letter-kicker">DEAR <span data-letter-recipient></span>,</p>
+          <div data-letter-paragraphs></div>
+          <p class="signature" data-signature>With love</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale" aria-labelledby="finale-title">
+      <span class="finale-graphic" aria-hidden="true">✳</span>
+      <p class="eyebrow">ONE LAST THING</p>
+      <h2 id="finale-title" data-finale>愿你今天，也特别快乐。</h2>
+      <p data-finale-text>把这束好运带在身边，今天和以后的每一天。</p>
+      <div class="finale-actions"><button class="button secondary" type="button" data-copy-share>复制礼物链接</button><button class="button text-button" type="button" data-easter-toggle aria-expanded="false" aria-controls="secret">还有一份小彩蛋 <span aria-hidden="true">✧</span></button></div>
+      <p class="share-feedback" aria-live="polite" data-copy-feedback></p>
+      <div id="secret" class="easter-egg" data-easter-egg hidden><span aria-hidden="true">♥</span><p data-secret>被喜欢的事物包围，是我送你的愿望。</p></div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><span>Made with <b>♥</b> by <span data-sender>一直惦记你的人</span></span><span data-demo-footer>开源模板预览 · 示例内容可全部替换</span></footer>
+
+  <dialog class="sticker-dialog" data-modal aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-close aria-label="关闭预览">×</button>
+    <div class="modal-art"><img data-modal-img alt="" /></div>
+    <h2 id="modal-title" data-modal-title></h2>
+    <a class="button primary" data-modal-download download>下载这一张</a>
+  </dialog>
+  <div class="confetti-layer" data-confetti-layer aria-hidden="true"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

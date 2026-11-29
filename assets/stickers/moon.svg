@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-label="月亮贴纸">
+  <path d="M154 37c-30 79 4 130 65 133-23 42-65 63-108 52-47-12-76-55-69-103 7-48 54-88 112-82Z" fill="#fbd98a" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M154 37c-30 79 4 130 65 133-23 42-65 63-108 52-47-12-76-55-69-103 7-48 54-88 112-82Z" fill="#fbd98a" stroke="#ae7537" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M70 103q12-27 33-37" stroke="#fff0b9" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M75 144q9-12 18 0m22 15q9-12 18 0" fill="none" stroke="#98652f" stroke-width="4" stroke-linecap="round"/><path d="M95 172q9 8 18 0" fill="none" stroke="#98652f" stroke-width="4" stroke-linecap="round"/><ellipse cx="68" cy="161" rx="9" ry="5" fill="#efa293"/>
+  <path d="m205 48 7 18 19 7-19 7-7 18-7-18-18-7 18-7z" fill="#f38aaf" stroke="#a92854" stroke-width="3"/><path d="M224 125v22m-11-11h22M29 34v24M17 46h24" stroke="#a09adf" stroke-width="5" stroke-linecap="round"/>
+</svg>

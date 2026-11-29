@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-label="礼物贴纸">
+  <path d="M46 102h164v115H46zM35 88h186v39H35zM128 88C53 90 64 26 98 48l30 40c35-79 88-24 56-6-20 12-40 7-56 6Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
+  <rect x="47" y="112" width="162" height="104" rx="11" fill="#a6d5b5" stroke="#46765b" stroke-width="5"/><path d="M117 110h22v106h-22z" fill="#fb9abb" stroke="#a92854" stroke-width="4"/>
+  <rect x="35" y="88" width="186" height="42" rx="10" fill="#fcd77b" stroke="#a77932" stroke-width="5"/><path d="M117 88h22v43h-22z" fill="#fb9abb" stroke="#a92854" stroke-width="4"/>
+  <path d="M128 88C45 91 57 24 96 47c16 9 27 41 32 41Z" fill="#fa83b0" stroke="#a92854" stroke-width="5"/><path d="M128 88c19-56 60-57 65-24 4 23-23 34-65 24Z" fill="#fa83b0" stroke="#a92854" stroke-width="5"/><circle cx="128" cy="88" r="12" fill="#ef588d" stroke="#a92854" stroke-width="4"/>
+  <path d="M70 166h25M160 166h25" stroke="#fff4c9" stroke-width="5" stroke-linecap="round"/>
+</svg>

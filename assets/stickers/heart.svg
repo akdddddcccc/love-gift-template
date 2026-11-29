@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-label="爱心贴纸">
+  <path d="M128 207C82 173 35 131 35 89c0-45 59-64 93-19 34-45 93-26 93 19 0 42-47 84-93 118Z" fill="#fa6898" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M128 207C82 173 35 131 35 89c0-45 59-64 93-19 34-45 93-26 93 19 0 42-47 84-93 118Z" fill="#fa6898" stroke="#a92854" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M65 82q10-17 28-17" fill="none" stroke="#ffdbef" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="91" cy="135" r="6" fill="#8f2147"/><circle cx="165" cy="135" r="6" fill="#8f2147"/>
+  <path d="M119 148q9 13 18 0" fill="none" stroke="#8f2147" stroke-width="4" stroke-linecap="round"/><ellipse cx="78" cy="150" rx="10" ry="6" fill="#f9a3bd"/><ellipse cx="178" cy="150" rx="10" ry="6" fill="#f9a3bd"/>
+  <path d="M218 27v28m-14-14h28M32 164v22m-11-11h22" stroke="#f2ba56" stroke-width="7" stroke-linecap="round"/>
+</svg>
